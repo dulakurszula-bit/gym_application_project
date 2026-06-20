@@ -3,6 +3,7 @@ import 'ekran_tworzenie_planu.dart';
 import 'ekran_lista_planow.dart';
 import 'ekran_aktywny_trening.dart';
 import 'ekran_historia_treningow.dart';
+import 'ekran_profilu.dart';
 
 class StartowyEkran extends StatefulWidget {
   const StartowyEkran({super.key, required this.title});
@@ -20,6 +21,17 @@ class _StartowyEkranState extends State<StartowyEkran> {
       appBar: AppBar(
         title: Text(widget.title),
         centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.account_circle, size: 30),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const EkranProfilu()),
+              );
+            },
+          ),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(20.0),
@@ -58,13 +70,13 @@ class _StartowyEkranState extends State<StartowyEkran> {
             const SizedBox(height: 40),
 
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                _buildStatCard("0", "Treningów"),
-                _buildStatCard("0", "Planów"),
-                _buildStatCard("0", "Dni"),
-              ],
-            ),
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            _buildStatCard("0", "Treningów"),
+            _buildStatCard("0", "Planów"),
+            _buildStatCard("0", "Dni"),
+          ],
+        ),
 
             const Spacer(),
 
@@ -95,8 +107,7 @@ class _StartowyEkranState extends State<StartowyEkran> {
                   ),
                 );
               },
-              // ZMIANA NAZWY: Twoje plany treningowe
-              icon: const Icon(Icons.list_alt), // Zmieniłem też ikonkę na bardziej pasującą do listy planów
+              icon: const Icon(Icons.list_alt),
               label: const Text("Twoje plany treningowe"),
               style: OutlinedButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 18),
@@ -114,7 +125,6 @@ class _StartowyEkranState extends State<StartowyEkran> {
                   ),
                 );
               },
-              // ZMIANA NAZWY: Rozpocznij trening (bez planu)
               icon: const Icon(Icons.play_arrow),
               label: const Text("Rozpocznij trening (bez planu)"),
               style: ElevatedButton.styleFrom(
@@ -135,7 +145,6 @@ class _StartowyEkranState extends State<StartowyEkran> {
                   ),
                 );
               },
-              // ZMIANA NAZWY: Historia treningów
               icon: const Icon(Icons.analytics_outlined),
               label: const Text("Historia treningów"),
               style: ElevatedButton.styleFrom(
